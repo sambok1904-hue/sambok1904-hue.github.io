@@ -8,22 +8,22 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root {
-    --bg-grad: linear-gradient(160deg, #F5F6F8 0%, #EAECEF 100%);
-    --surface: rgba(255, 255, 255, 0.96);
-    --surface-solid: #FFFFFF;
-    --surface-soft: #F3F4F6;
-    --border: rgba(30, 36, 48, 0.11);
-    --text: #1E2430;
-    --muted: #647084;
-    --accent: #3B4D6B;
-    --accent-soft: #E9EDF3;
-    --pink: #2D5A4C;
-    --pink-soft: #E6EFEA;
-    --green: #1E7A55;
-    --green-soft: #E2F2EB;
-    --amber: #B45309;
-    --amber-soft: #FEF3C7;
-    --shadow: 0 4px 18px rgba(17, 24, 39, 0.06);
+    --bg-grad: linear-gradient(160deg, #191B19 0%, #222621 100%);
+    --surface: rgba(38, 42, 37, 0.95);
+    --surface-solid: #2A2E29;
+    --surface-soft: #212520;
+    --border: rgba(210, 220, 205, 0.12);
+    --text: #ECEEEB;
+    --muted: #9CA399;
+    --accent: #849B63;
+    --accent-soft: rgba(132, 155, 99, 0.18);
+    --pink: #6B7F52;
+    --pink-soft: rgba(107, 127, 82, 0.22);
+    --green: #7BA36A;
+    --green-soft: rgba(123, 163, 106, 0.2);
+    --amber: #C49A52;
+    --amber-soft: rgba(196, 154, 82, 0.2);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -55,10 +55,10 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon {
     width: 48px; height: 48px; border-radius: 15px;
-    background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+    background: linear-gradient(135deg, #3A4235, #556347);
     display: flex; align-items: center; justify-content: center;
     font-size: 24px; flex-shrink: 0;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
   }
   .brand-sub {
     font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
@@ -89,10 +89,10 @@
     display: inline-flex; align-items: center; gap: 5px;
   }
   .pill-btn.primary {
-    background: #2B3648; color: #FFFFFF; border-color: #2B3648;
+    background: #5D7046; color: #FFFFFF; border-color: #6B8051;
   }
   .pill-btn.connected {
-    background: var(--green-soft); color: #047857; border-color: rgba(16,185,129,0.3);
+    background: var(--green-soft); color: #A6D196; border-color: rgba(123,163,106,0.35);
   }
 
   .stats-grid {
@@ -115,9 +115,9 @@
     padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
     border: 1px solid var(--border); background: var(--surface-solid); cursor: pointer;
   }
-  .agent-chip.pickle { background: #E3EFEA; color: #1E5A43; }
-  .agent-chip.muse { background: #E9EDF3; color: #2B3648; }
-  .agent-chip.gemini { background: #EFECE6; color: #5C4E38; }
+  .agent-chip.pickle { background: rgba(123, 163, 106, 0.18); color: #B6D7A8; }
+  .agent-chip.muse { background: rgba(140, 148, 138, 0.2); color: #D5DAD3; }
+  .agent-chip.gemini { background: rgba(196, 154, 82, 0.18); color: #DFC38D; }
   .agent-chip.idle { opacity: 0.72; }
 
   /* Tabs */
@@ -133,7 +133,7 @@
     font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .tab-btn.active {
-    background: var(--text); color: #fff; border-color: var(--text);
+    background: #5D7046; color: #fff; border-color: #6B8051;
   }
 
   /* Chat Panel */
@@ -161,10 +161,10 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 13px; font-weight: 800; flex-shrink: 0;
   }
-  .avatar.boss { background: #1E2430; color: #fff; }
-  .avatar.pickle { background: #E3EFEA; color: #1E5A43; }
-  .avatar.muse { background: #E9EDF3; color: #2B3648; }
-  .avatar.gemini { background: #EFECE6; color: #5C4E38; }
+  .avatar.boss { background: #4A5545; color: #fff; }
+  .avatar.pickle { background: rgba(123, 163, 106, 0.24); color: #B6D7A8; }
+  .avatar.muse { background: rgba(140, 148, 138, 0.25); color: #D5DAD3; }
+  .avatar.gemini { background: rgba(196, 154, 82, 0.22); color: #DFC38D; }
   .msg-body { flex: 1; min-width: 0; }
   .msg-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
   .msg-author { font-size: 13px; font-weight: 800; }
@@ -189,7 +189,7 @@
     color: var(--muted); border-radius: 999px; padding: 5px 11px;
     font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .sender-chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .sender-chip.active { background: #5D7046; color: #fff; border-color: #6B8051; }
   .quick-chip {
     border: 1px solid var(--border); background: var(--surface-soft);
     color: var(--text); border-radius: 999px; padding: 4px 10px;
@@ -199,11 +199,11 @@
   .input-row input {
     flex: 1; min-width: 0; height: 42px; padding: 0 14px;
     border-radius: 999px; border: 1px solid var(--border);
-    background: var(--surface-solid); color: var(--text); font-size: 13.5px;
+    background: var(--surface-soft); color: var(--text); font-size: 13.5px;
   }
   .send-btn {
     height: 42px; padding: 0 18px; border: none; border-radius: 999px;
-    background: #2B3648;
+    background: #5D7046;
     color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
 
@@ -256,12 +256,14 @@
   .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
   .field input, .field select {
     width: 100%; height: 40px; padding: 0 12px;
-    border-radius: 11px; border: 1px solid var(--border); font-size: 13.5px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface-soft); color: var(--text); font-size: 13.5px;
   }
   .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
   .btn-ghost {
     height: 38px; padding: 0 14px; border-radius: 10px;
-    border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    font-weight: 700; cursor: pointer;
   }
   .btn-save {
     height: 38px; padding: 0 16px; border-radius: 10px; border: none;
