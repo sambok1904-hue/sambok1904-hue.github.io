@@ -467,6 +467,8 @@ const STORAGE_KEY = 'banggu_manmul_v1';
 const FB_KEY = 'banggu_fb_url';
 const FB_API_KEY = 'banggu_fb_api_key';
 const FB_AUTH_KEY = 'banggu_fb_auth';
+const DEFAULT_FB_URL = 'https://inmyroom-shop-default-rtdb.firebaseio.com';
+const DEFAULT_FB_API_KEY = 'AIzaSyAnKUJDT49oieaWwAPbCUeH5jNm-uAxTic';
 
 const TABS = [
   { id: 'chat', label: '사내 채팅방' },
@@ -507,8 +509,8 @@ function defaultState() {
 let state = loadLocal();
 let activeTab = 'chat';
 let activeSender = 'boss';
-let fbUrl = (localStorage.getItem(FB_KEY) || '').replace(/\/+$/, '');
-let fbApiKey = (localStorage.getItem(FB_API_KEY) || '').trim();
+let fbUrl = (localStorage.getItem(FB_KEY) || DEFAULT_FB_URL).replace(/\/+$/, '');
+let fbApiKey = (localStorage.getItem(FB_API_KEY) || DEFAULT_FB_API_KEY).trim();
 let fbAuth = loadAuth();
 let pollTimer = null;
 
