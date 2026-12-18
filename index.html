@@ -874,7 +874,14 @@ document.getElementById('loginBtn').onclick = async () => {
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(pullRemote, 8000);
   } catch (e) {
-    errEl.textContent = '로그인 실패: 이메일 또는 비밀번호를 확인하세요.';
+    const msg = (e && e.message) ? e.message : '';
+    if (msg.includes('API_KEY') || msg.includes('API key')) {
+      errEl.textContent = 'Web API Key가 잘못됐거나 끝이 잘렸어요. (설정에서 다시 확인해 주세요)';
+    } else if (msg.includes('OPERATION_NOT_ALLOWED')) {
+      errEl.textContent = 'Firebase 콘솔에서 이메일/비밀번호 로그인이 켜져 있는지 확인해 주세요.';
+    } else {
+      errEl.textContent = '로그인 실패: 이메일/비밀번호 또는 API 키를 확인하세요. (' + msg + ')';
+    }
   }
 };
 document.getElementById('logoutBtn').onclick = () => {
