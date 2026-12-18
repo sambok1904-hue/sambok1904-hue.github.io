@@ -262,6 +262,12 @@
   .task-item.done { opacity: 0.55; text-decoration: line-through; }
   .task-owner {
     margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted);
+    white-space: nowrap;
+  }
+  .task-due {
+    font-size: 11px; font-weight: 700; color: #D4BA8A;
+    background: rgba(176, 138, 72, 0.16); padding: 2px 7px; border-radius: 999px;
+    white-space: nowrap;
   }
 
   /* Modal */
@@ -455,6 +461,10 @@
       <label for="taskTitleInput">할 일 내용</label>
       <input type="text" id="taskTitleInput" placeholder="예: 트레이더스 매시간 보고 챙기기">
     </div>
+    <div class="field">
+      <label for="taskDueInput">실행·알림 시간 (선택)</label>
+      <input type="datetime-local" id="taskDueInput">
+    </div>
     <div class="modal-actions">
       <button type="button" class="btn-ghost" id="taskCancelBtn">취소</button>
       <button type="button" class="btn-save" id="taskSaveBtn">추가</button>
@@ -631,6 +641,16 @@ function updateSyncStatus(ok, customMsg) {
   }
 }
 
+function formatDue(dueStr) {
+  if (!dueStr) return '';
+  const d = new Date(dueStr);
+  if (isNaN(d.getTime())) return dueStr;
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${m}/${day} ${hh}:${mm}`;
+}
 function nowTimeStr() {
   const d = new Date();
   let h = d.getHours();
@@ -758,6 +778,7 @@ function render() {
         item.innerHTML = `
           <span>${t.done ? '☑️' : '⬜'}</span>
           <span class="t-title"></span>
+          ${t.dueAt ? `<span class="task-due">⏰ ${formatDue(t.dueAt)}</span>` : ''}
           <span class="task-owner">${t.owner}</span>
         `;
         item.querySelector('.t-title').textContent = t.title;
@@ -913,14 +934,17 @@ document.getElementById('taskSaveBtn').onclick = () => {
     alert('🔒 보안 차단: ' + blocked + '\n민감한 정보는 할 일에 적을 수 없어요.');
     return;
   }
+  const dueAt = document.getElementById('taskDueInput').value;
   state.tasks.push({
     id: 't_' + Date.now(),
     room: document.getElementById('taskRoomInput').value,
     owner: document.getElementById('taskOwnerInput').value,
     title,
+    ...(dueAt ? { dueAt } : {}),
     done: false
   });
   document.getElementById('taskTitleInput').value = '';
+  document.getElementById('taskDueInput').value = '';
   document.getElementById('taskModal').classList.remove('show');
   pushRemote();
   render();
