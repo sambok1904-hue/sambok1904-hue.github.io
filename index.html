@@ -55,14 +55,14 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon {
     width: 48px; height: 48px; border-radius: 15px;
-    background: linear-gradient(135deg, #65A30D, #0284C7);
+    background: linear-gradient(135deg, #5F6F4E, #4E667A);
     display: flex; align-items: center; justify-content: center;
     font-size: 24px; flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(101, 163, 13, 0.35);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
   }
   .brand-sub {
     font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
-    color: #A3E635; text-transform: uppercase;
+    color: #9FB588; text-transform: uppercase;
   }
   .brand h1 { margin: 2px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
   .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
@@ -89,8 +89,8 @@
     display: inline-flex; align-items: center; gap: 5px;
   }
   .pill-btn.primary {
-    background: linear-gradient(135deg, #65A30D, #4D7C0F);
-    color: #FFFFFF; border-color: #84CC16;
+    background: #5E6E4D;
+    color: #F4F6F1; border-color: rgba(159, 181, 136, 0.35);
   }
   .pill-btn.connected {
     background: var(--green-soft); color: #A6D196; border-color: rgba(123,163,106,0.35);
@@ -107,10 +107,10 @@
     background: var(--surface-soft); border: 1px solid var(--border);
     border-radius: 14px; padding: 10px 12px; text-align: center;
   }
-  .stat-box:nth-child(1) .stat-num { color: #A3E635; }
-  .stat-box:nth-child(2) .stat-num { color: #38BDF8; }
-  .stat-box:nth-child(3) .stat-num { color: #FBBF24; }
-  .stat-box:nth-child(4) .stat-num { color: #FB7185; }
+  .stat-box:nth-child(1) .stat-num { color: #9FB588; }
+  .stat-box:nth-child(2) .stat-num { color: #89A6BE; }
+  .stat-box:nth-child(3) .stat-num { color: #C9A96E; }
+  .stat-box:nth-child(4) .stat-num { color: #C48A8A; }
   .stat-num { font-size: 19px; font-weight: 800; color: var(--text); }
   .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
@@ -120,9 +120,9 @@
     padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
     border: 1px solid var(--border); background: var(--surface-solid); cursor: pointer;
   }
-  .agent-chip.pickle { background: rgba(132, 204, 22, 0.16); color: #BEF264; border-color: rgba(132, 204, 22, 0.35); }
-  .agent-chip.muse { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35); }
-  .agent-chip.gemini { background: rgba(251, 191, 36, 0.16); color: #FDE68A; border-color: rgba(251, 191, 36, 0.35); }
+  .agent-chip.pickle { background: rgba(143, 168, 118, 0.16); color: #B4C7A0; border-color: rgba(143, 168, 118, 0.3); }
+  .agent-chip.muse { background: rgba(122, 155, 184, 0.16); color: #A6BFCF; border-color: rgba(122, 155, 184, 0.3); }
+  .agent-chip.gemini { background: rgba(201, 164, 97, 0.16); color: #D4BA8A; border-color: rgba(201, 164, 97, 0.3); }
   .agent-chip.idle { opacity: 0.72; }
 
   /* Tabs */
@@ -166,10 +166,10 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 13px; font-weight: 800; flex-shrink: 0;
   }
-  .avatar.boss { background: linear-gradient(135deg, #FB7185, #E11D48); color: #fff; }
-  .avatar.pickle { background: rgba(132, 204, 22, 0.22); color: #BEF264; }
-  .avatar.muse { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; }
-  .avatar.gemini { background: rgba(251, 191, 36, 0.22); color: #FDE68A; }
+  .avatar.boss { background: #9C6B6B; color: #F7F2F2; }
+  .avatar.pickle { background: rgba(143, 168, 118, 0.22); color: #B4C7A0; }
+  .avatar.muse { background: rgba(122, 155, 184, 0.22); color: #A6BFCF; }
+  .avatar.gemini { background: rgba(201, 164, 97, 0.22); color: #D4BA8A; }
   .msg-body { flex: 1; min-width: 0; }
   .msg-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
   .msg-author { font-size: 13px; font-weight: 800; }
@@ -208,8 +208,8 @@
   }
   .send-btn {
     height: 42px; padding: 0 18px; border: none; border-radius: 999px;
-    background: linear-gradient(135deg, #65A30D, #0284C7);
-    color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    background: linear-gradient(135deg, #5F6F4E, #4E667A);
+    color: #F4F6F1; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
 
   /* Rooms / Tasks */
