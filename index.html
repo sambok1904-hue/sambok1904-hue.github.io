@@ -667,9 +667,29 @@ function render() {
   });
 }
 
+function hasSensitiveInfo(text) {
+  const s = String(text || '');
+  // 주민등록번호 / 외국인등록번호 (6자리-7자리 또는 13자리 연속)
+  if (/\d{6}[-\s]?[1-4]\d{6}/.test(s)) return '주민등록번호 패턴이 감지됐어요.';
+  // 카드번호 (4자리씩 4묶음)
+  if (/\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}/.test(s)) return '카드번호 패턴이 감지됐어요.';
+  // 계좌번호 등 10자리 이상 연속 숫자 (하이픈 포함)
+  if (/(?:\d[-\s]?){10,}/.test(s) && !/https?:\/\//i.test(s)) return '계좌·전화번호 등 긴 숫자열이 감지됐어요.';
+  // 비밀번호 / 계좌 / 보안 키워드 + 숫자 조합
+  if (/(비밀번호|비번|패스워드|계좌번호|주민번호|보안카드|cvc|otp)/i.test(s) && /\d{3,}/.test(s)) {
+    return '비밀번호·계좌·보안 관련 숫자가 감지됐어요.';
+  }
+  return null;
+}
+
 function sendMemo(text) {
   const clean = (text || '').trim();
   if (!clean) return;
+  const blocked = hasSensitiveInfo(clean);
+  if (blocked) {
+    alert('🔒 보안 차단: ' + blocked + '\n민감한 정보는 올릴 수 없어요.');
+    return;
+  }
   state.memos.push({
     id: 'm_' + Date.now(),
     sender: activeSender,
@@ -724,6 +744,11 @@ document.getElementById('taskCancelBtn').onclick = () => document.getElementById
 document.getElementById('taskSaveBtn').onclick = () => {
   const title = document.getElementById('taskTitleInput').value.trim();
   if (!title) return;
+  const blocked = hasSensitiveInfo(title);
+  if (blocked) {
+    alert('🔒 보안 차단: ' + blocked + '\n민감한 정보는 할 일에 적을 수 없어요.');
+    return;
+  }
   state.tasks.push({
     id: 't_' + Date.now(),
     room: document.getElementById('taskRoomInput').value,
